@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5efe6;
+            background-image: radial-gradient(#e2d7c7 1px, transparent 0);
+            background-size: 20px 20px;
+            color: #4a3b32;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            min-height: 90vh;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Page Management */
+        .page {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation / Home Button */
+        .home-btn {
+            position: absolute;
+            bottom: 20px;
+            background: #d9534f;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(217, 83, 79, 0.3);
+            font-size: 18px;
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- PAGE 1: QR CODE LANDING --- */
+        .qr-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px dashed #e8ded2;
+            margin-bottom: 20px;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
+        }
+
+        .qr-hint {
+            font-size: 11px;
+            color: #a08d82;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .heading-love {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #b03a2e;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .sub-text {
+            font-size: 15px;
+            color: #6c5b51;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #d9534f;
+            color: white;
+            box-shadow: 0 4px 12px rgba(217, 83, 79, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e8ded2;
+            color: #6c5b51;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* --- PAGE 2: HUB MENU --- */
+        .hub-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #b03a2e;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .hub-subtitle {
+            font-size: 14px;
+            color: #8c7b70;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 2px solid #f0e6d8;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: #d9534f;
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        /* --- PAGE 3: FLOWER BOUQUET PAGE --- */
+        .flower-wrapper {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .bouquet-img {
+            width: 220px;
+            height: auto;
+            filter: drop-shadow(0px 8px 15px rgba(0,0,0,0.12));
+            z-index: 1;
+        }
+
+        .flower-tag {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            border: 1px solid #e8ded2;
+            color: #6c5b51;
+            margin-top: 5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .note-bubble {
+            position: absolute;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border: 1px solid #f0e6d8;
+            color: #6c5b51;
+            max-width: 120px;
+            font-style: italic;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .note-1 { top: 10px; left: 0px; }
+        .note-2 { top: 10px; right: 0px; }
+        .note-3 { top: 100px; left: -10px; }
+        .note-4 { top: 100px; right: -10px; }
+        .note-5 { bottom: 80px; left: 0px; }
+        .note-6 { bottom: 80px; right: 0px; }
+
+        /* --- PAGE 4: CAPTURED MEMORIES --- */
+        .photo-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            transform: rotate(-2deg);
+            width: 80%;
+            transition: transform 0.3s;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 10px;
+            color: #4a3b32;
+        }
+
+        /* --- PAGE 5: LETTER --- */
+        .letter-card {
+            background: #fffdfa;
+            border: 1px solid #e8ded2;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02), 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .letter-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: #b03a2e;
+            margin-bottom: 15px;
+        }
+
+        .letter-body {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #5a4b42;
+            text-align: justify;
+        }
+
+        /* --- PAGE 6: LOCK / FUTURE PLANS --- */
+        .unlock-box {
+            text-align: center;
+            width: 100%;
+        }
+
+        .date-input {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid #dcd0c0;
+            outline: none;
+            font-size: 14px;
+            margin: 15px 0;
+            width: 80%;
+            text-align: center;
+            background: white;
+        }
+
+        .plans-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 15px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 4px solid #d9534f;
+        }
+
+        .plan-icon {
+            font-size: 24px;
+        }
+
+        .plan-text h4 {
+            font-size: 14px;
+            color: #4a3b32;
+        }
+
+        .plan-text p {
+            font-size: 11px;
+            color: #8c7b70;
+        }
+
+        /* Music Floating Controls */
+        .audio-controls-container {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .audio-pill {
+            background: #d9534f;
+            color: white;
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        /* Hidden YouTube Container */
+        #youtube-player-container {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- YouTube Song Control Header -->
+        <div class="audio-controls-container">
+            <div class="audio-pill" onclick="toggleYouTubeSong()">
+                🎧 <span id="music-text">Play Our Song</span>
+            </div>
+        </div>
+
+        <!-- Hidden YouTube Embed Player -->
+        <div id="youtube-player-container">
+            <iframe id="yt-player" width="100" height="100" src="https://www.youtube.com/embed/MrjQvBYdYuY?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+        </div>
+
+        <!-- PAGE 1: QR CODE LANDING -->
+        <div class="page active" id="page-1">
+            <div class="qr-card">
+                <!-- Dynamic JavaScript generates QR code pointing to the current webpage URL -->
+                <img id="dynamic-qr" src="" alt="Birthday Page QR Code" class="qr-image">
+                <div class="qr-hint">📷 Scan me to open this birthday website!</div>
+            </div>
+
+            <div class="heading-love">Hello, my love!</div>
+            <div class="sub-text">Do you want to see your birthday gift?</div>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="goToPage('page-2')">YES PLEASE ❤️</button>
+                <button class="btn btn-secondary" onclick="alert('Wrong choice! Try again 😁')">NO THANKS</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: HUB MENU -->
+        <div class="page" id="page-2">
+            <div class="hub-title">THESE ARE FOR YOU!</div>
+            <div class="hub-subtitle">I hope you like them, I love you!</div>
+            
+            <div class="grid-cards">
+                <div class="card" onclick="goToPage('page-photos')">
+                    <div class="card-icon">🖼️</div>
+                    <div style="font-size: 12px; font-weight: 600;">Memories</div>
+                </div>
+                <div class="card" onclick="goToPage('page-letter')">
+                    <div class="card-icon">💌</div>
+                    <div style="font-size: 12px; font-weight: 600;">Love Letter</div>
+                </div>
+                <div class="card" onclick="goToPage('page-lock')">
+                    <div class="card-icon">🔒</div>
+                    <div style="font-size: 12px; font-weight: 600;">Surprise</div>
+                </div>
+                <div class="card" onclick="goToPage('page-flowers')">
+                    <div class="card-icon">💐</div>
+                    <div style="font-size: 12px; font-weight: 600;">Flowers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: BOUQUET PAGE -->
+        <div class="page" id="page-3-flowers" id-page="page-flowers">
+            <div class="hub-title">THIS IS FOR YOU</div>
+
+            <div class="flower-wrapper">
+                <div class="note-bubble note-1">"You make me smile"</div>
+                <div class="note-bubble note-2">"They remind me of how gentle you are"</div>
+                <div class="note-bubble note-3">"Every time I see flowers, I think of you"</div>
+                <div class="note-bubble note-4">"I wish I could give these to you in person"</div>
+                <div class="note-bubble note-5">"Soft, kind, and beautiful just like this bouquet"</div>
+                <div class="note-bubble note-6">"I hope this made you smile"</div>
+                
+                <!-- SVG Rose Bouquet -->
+                <svg class="bouquet-img" viewBox="0 0 200 260">
+                    <defs>
+                        <radialGradient id="roseRed" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff334b"/>
+                            <stop offset="70%" stop-color="#b80d29"/>
+                            <stop offset="100%" stop-color="#700213"/>
+                        </radialGradient>
+                        <radialGradient id="roseDark" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#d91a3c"/>
+                            <stop offset="100%" stop-color="#5e000f"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Wrapper Paper -->
+                    <polygon points="40,110 160,110 120,240 80,240" fill="#f2e3d5" stroke="#d6c2b0" stroke-width="2"/>
+                    <polygon points="30,100 100,140 170,100 100,240" fill="#e8d5c4" opacity="0.7"/>
+
+                    <!-- Stems & Leaves -->
+                    <path d="M70,100 Q80,70 90,50" stroke="#385e38" stroke-width="4" fill="none"/>
+                    <path d="M130,100 Q120,70 110,50" stroke="#385e38" stroke-width="4" fill="none"/>
+                    <path d="M100,110 L100,40" stroke="#2d4f2d" stroke-width="4" fill="none"/>
+
+                    <!-- Roses Cluster -->
+                    <circle cx="65" cy="85" r="22" fill="url(#roseDark)"/>
+                    <circle cx="135" cy="85" r="22" fill="url(#roseDark)"/>
+                    <circle cx="100" cy="95" r="24" fill="url(#roseRed)"/>
+
+                    <circle cx="50" cy="60" r="20" fill="url(#roseRed)"/>
+                    <circle cx="150" cy="60" r="20" fill="url(#roseRed)"/>
+                    <circle cx="80" cy="65" r="22" fill="url(#roseRed)"/>
+                    <circle cx="120" cy="65" r="22" fill="url(#roseRed)"/>
+
+                    <circle cx="70" cy="40" r="20" fill="url(#roseDark)"/>
+                    <circle cx="130" cy="40" r="20" fill="url(#roseDark)"/>
+                    <circle cx="100" cy="35" r="25" fill="url(#roseRed)"/>
+
+                    <path d="M90,35 C90,25 110,25 110,35 C110,45 90,45 90,35 Z" fill="#ff667a" opacity="0.6"/>
+                    <path d="M70,65 C70,55 90,55 90,65 C90,75 70,75 70,65 Z" fill="#ff667a" opacity="0.6"/>
+                    <path d="M110,65 C110,55 130,55 130,65 C130,75 110,75 110,65 Z" fill="#ff667a" opacity="0.6"/>
+
+                    <!-- Ribbon Bow -->
+                    <path d="M100,165 Q80,150 70,165 Q80,180 100,165 Z" fill="#cc2b3e"/>
+                    <path d="M100,165 Q120,150 130,165 Q120,180 100,165 Z" fill="#cc2b3e"/>
+                    <circle cx="100" cy="165" r="6" fill="#a11b2b"/>
+                    <path d="M95,168 L80,210 L92,205 Z" fill="#cc2b3e"/>
+                    <path d="M105,168 L120,210 L108,205 Z" fill="#cc2b3e"/>
+                </svg>
+            </div>
+
+            <div style="font-size:11px; color:#a08d82; margin-top: -10px;">Your favorite flowers</div>
+            <div class="flower-tag"><b>ROSES</b></div>
+
+            <button class="home-btn" onclick="goToPage('page-2')">🏠</button>
+        </div>
+
+        <!-- PAGE 4: CAPTURED MEMORIES -->
+        <div class="page" id="page-photos">
+            <div class="hub-title">Captured Memories</div>
+            <p style="font-size:12px; color:#8c7b70; margin-bottom: 15px;">Moments with you are timeless</p>
+
+            <div class="photo-strip">
+                <div class="polaroid">
+                    <img src="WhatsApp Image 2026-08-09 at 2.28.53 PM.jpeg" alt="Memory 1">
+                    <div class="polaroid-caption">My Lioness ❤️</div>
+                </div>
+                <div class="polaroid">
+                    <img src="WhatsApp Image 2026-08-09 at 2.28.50 PM.jpeg" alt="Memory 2">
+                    <div class="polaroid-caption">Beautiful Soul ✨</div>
+                </div>
+                <div class="polaroid">
+                    <img src="WhatsApp Image 2026-08-09 at 2.28.54 PM.jpeg" alt="Memory 3">
+                    <div class="polaroid-caption">Pure Joy 🌹</div>
+                </div>
+            </div>
+
+            <button class="home-btn" onclick="goToPage('page-2')">🏠</button>
+        </div>
+
+        <!-- PAGE 5: LOVE LETTER -->
+        <div class="page" id="page-letter">
+            <div class="letter-card">
+                <div class="letter-header">HAPPIEST BIRTHDAY, MY LOVE!</div>
+                <div class="letter-body">
+                    I feel so lucky to walk through life with you by my side. Even the smallest moments feel special with you. 
+                    <br><br>
+                    The standard rate of time dissolves<br>
+                    Whenever you step in the room;<br>
+                    The heavy weight of daily tasks<br>
+                    gives way to effortless, quiet bloom.<br><br>
+
+                    It isn't lightning in the dark,<br>
+                    Nor quiet thunder in the chest,<br>
+                    But finding in a crowded world<br>
+                    The single place where thought can rest.<br><br>
+
+                    You are the morning's first clear light,<br>
+                    The steady anchor in the sea,<br>
+                    The simple, undeniable truth<br>
+                    Of who I am and want to be.
+                    <br><br>
+                    I hope this year brings you peace, joy, and everything your heart quietly wishes for. You deserve so much more than you realize.
+                    <br><br>
+                    <div style="text-align: right; font-family: 'Dancing Script', cursive; font-size: 20px; color: #b03a2e; margin-top: 10px;">
+                        With all my love,<br>— Always Yours
+                    </div>
+                </div>
+            </div>
+
+            <button class="home-btn" onclick="goToPage('page-2')">🏠</button>
+        </div>
+
+        <!-- PAGE 6: LOCK / FUTURE PLANS -->
+        <div class="page" id="page-lock">
+            <div class="cat-illustration">🎂🐱</div>
+            <div class="hub-title">One Last Surprise...</div>
+            <p style="font-size:12px; color:#8c7b70; margin-top:5px;">Click UNLOCK to see our future plans!</p>
+
+            <div class="unlock-box" id="lock-form">
+                <input type="date" class="date-input" id="birthdate" value="2026-08-09">
+                <br>
+                <button class="btn btn-primary" onclick="unlockPlans()">UNLOCK 🎁</button>
+            </div>
+
+            <!-- Secret Revealed Section -->
+            <div id="secret-plans" style="display: none; width: 100%;">
+                <div class="hub-title" style="font-size:24px; margin-top:10px;">Our Future Plans 💖</div>
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <div class="plan-icon">🤗</div>
+                        <div class="plan-text">
+                            <h4>The First Hug</h4>
+                            <p>No more screens. Just you and me together.</p>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-icon">🏡</div>
+                        <div class="plan-text">
+                            <h4>Our Little House</h4>
+                            <p>Simple mornings, warm tea, and late-night talks.</p>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-icon">✈️</div>
+                        <div class="plan-text">
+                            <h4>Side by Side</h4>
+                            <p>Exploring new places, creating forever memories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="home-btn" onclick="goToPage('page-2')">🏠</button>
+        </div>
+
+    </div>
+
+    <script>
+        let isPlaying = false;
+
+        // Auto Generate QR Code for Current Web Page Link
+        window.onload = function() {
+            const currentUrl = window.location.href;
+            document.getElementById('dynamic-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(currentUrl);
+        };
+
+        function goToPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            if(pageId === 'page-flowers') {
+                document.getElementById('page-3-flowers').classList.add('active');
+            } else {
+                document.getElementById(pageId).classList.add('active');
+            }
+        }
+
+        function unlockPlans() {
+            document.getElementById('lock-form').style.display = 'none';
+            document.getElementById('secret-plans').style.display = 'block';
+        }
+
+        function toggleYouTubeSong() {
+            const player = document.getElementById('yt-player');
+            const text = document.getElementById('music-text');
+            
+            if (!isPlaying) {
+                player.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                text.innerText = "Pause Song";
+                isPlaying = true;
+            } else {
+                player.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                text.innerText = "Play Our Song";
+                isPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
